@@ -20,6 +20,8 @@ npx skills add thaohienhomes/pho-skills --skill review-contract
 - `pho-academic-skills`: Phở Academic Skills: Take a manuscript through the checks before and after submission: an integrity check of references and numbers, a simulated peer review, a point-by-point response to reviewers, and an AI-use disclosure.
 - `pho-publishing`: Phở Publishing: Get research ready to submit: figures sized for a journal, manuscripts in the venue's format, and the reporting checklist for the study design.
 
+Guide to the academic skills (manuscript check, peer review simulation, response to reviewers, AI-use disclosure): [labs.pho.chat/en/academic-skills](https://labs.pho.chat/en/academic-skills).
+
 Or copy a skill folder into `~/.claude/skills/` (Claude Code), `.cursor/skills/`, or your agent's skills directory. Keep its LICENSE file.
 
 **From any MCP client:** connect `https://mcp.pho.chat/mcp` and call `find_skills` / `get_skill`. **In Phở:** each skill page has a "Use in Phở" button ([pho.chat/customize](https://pho.chat/customize)).
