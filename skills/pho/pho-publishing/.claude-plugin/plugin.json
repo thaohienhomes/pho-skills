@@ -1,0 +1,17 @@
+{
+  "name": "pho-publishing",
+  "description": "Phở Publishing: Get research ready to submit: figures sized for a journal, manuscripts in the venue's format, and the reporting checklist for the study design.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Phở",
+    "url": "https://pho.chat"
+  },
+  "homepage": "https://labs.pho.chat/en/skills",
+  "repository": "https://github.com/thaohienhomes/pho-skills",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "academic",
+    "skills"
+  ]
+}

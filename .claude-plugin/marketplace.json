@@ -1,0 +1,26 @@
+{
+  "name": "pho-skills",
+  "owner": {
+    "name": "Phở",
+    "url": "https://pho.chat"
+  },
+  "metadata": {
+    "description": "Phở research skills for Claude Code: manuscript checks, peer review simulation, response to reviewers, AI-use disclosure, journal formatting and reporting checklists."
+  },
+  "plugins": [
+    {
+      "name": "pho-academic-skills",
+      "source": "./skills/pho/pho-academic-skills",
+      "description": "Phở Academic Skills: Take a manuscript through the checks before and after submission: an integrity check of references and numbers, a simulated peer review, a point-by-point response to reviewers, and an AI-use disclosure.",
+      "version": "1.0.0",
+      "category": "research"
+    },
+    {
+      "name": "pho-publishing",
+      "source": "./skills/pho/pho-publishing",
+      "description": "Phở Publishing: Get research ready to submit: figures sized for a journal, manuscripts in the venue's format, and the reporting checklist for the study design.",
+      "version": "1.0.0",
+      "category": "research"
+    }
+  ]
+}
