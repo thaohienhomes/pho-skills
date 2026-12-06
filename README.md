@@ -1,6 +1,6 @@
 # Phở Skills
 
-527 free, openly licensed agent skills (SKILL.md) for research, clinical work, legal, finance, marketing, SEO, sales, data and engineering, collected from 16 publishers and kept unchanged. Browse them with descriptions at [labs.pho.chat/en/skills](https://labs.pho.chat/en/skills).
+571 free, openly licensed agent skills (SKILL.md) for research, clinical work, legal, finance, marketing, SEO, sales, data and engineering, collected from 17 publishers and kept unchanged. Browse them with descriptions at [labs.pho.chat/en/skills](https://labs.pho.chat/en/skills).
 
 ## Install
 
@@ -17,8 +17,8 @@ npx skills add thaohienhomes/pho-skills --skill review-contract
 /plugin install pho-publishing@pho-skills
 ```
 
-- `pho-academic-skills`: Phở Academic Skills: Take a manuscript through the checks before and after submission: an integrity check of references and numbers, a simulated peer review, a point-by-point response to reviewers, and an AI-use disclosure.
-- `pho-publishing`: Phở Publishing: Get research ready to submit: figures sized for a journal, manuscripts in the venue's format, and the reporting checklist for the study design.
+- `pho-academic-skills`: Phở Academic Skills: Take research from many papers and a finished analysis to a reviewed manuscript: structured extraction with a quote behind every value, an analysis report with every number traced, an integrity check of references and numbers, a simulated peer review, a point-by-point response to reviewers, and an AI-use disclosure.
+- `pho-publishing`: Phở Publishing: Get research ready to submit: figures sized for a journal, multi-panel figures built around one claim, a review of the whole figure set, manuscripts in the venue's format, and the reporting checklist for the study design.
 
 Guide to the academic skills (manuscript check, peer review simulation, response to reviewers, AI-use disclosure): [labs.pho.chat/en/academic-skills](https://labs.pho.chat/en/academic-skills).
 
@@ -489,10 +489,50 @@ A few names exist in more than one source (competitive-brief, start, lead-triage
 | [Task Management](skills/knowledge-work-plugins/productivity/skills/task-management/SKILL.md) | Simple task management using a shared TASKS.md file. | Anthropic (Apache-2.0) |
 | [Update Command](skills/knowledge-work-plugins/productivity/skills/update/SKILL.md) | Sync tasks and refresh memory from your current activity. | Anthropic (Apache-2.0) |
 
-### Research (35)
+### Research (79)
 
 | Skill | What it does | Source |
 |---|---|---|
+| [AlphaFold Database: Fetch and Analyze](skills/deepmind-science/science/skills/alphafold_database_fetch_and_analyze/SKILL.md) | Retrieve and analyze AlphaFold predicted structures for a protein. | Google DeepMind (Apache-2.0) |
+| [AlphaGenome Atlas Deep-Linking & URL Configuration](skills/deepmind-science/science/skills/alphagenome_atlas_website_links/SKILL.md) | Constructs deep-links and URLs for the AlphaGenome Atlas website. | Google DeepMind (Apache-2.0) |
+| [Variant Analysis using AlphaGenome](skills/deepmind-science/science/skills/alphagenome_single_variant_analysis/SKILL.md) | Analyzes genetic variant effects on gene expression (RNA-seq), chromatin accessibility (DNASE), histone marks (ChIP), and transcription factors using the AlphaGenome API. | Google DeepMind (Apache-2.0) |
+| [AlphaGenome Variant Impact (AVI) Analysis](skills/deepmind-science/science/skills/alphagenome_variant_impact_score/SKILL.md) | Score, annotate, and analyze the functional impact of genetic variants using AlphaGenome Variant Impact (AVI) scores. | Google DeepMind (Apache-2.0) |
+| [ChEMBL Database Query](skills/deepmind-science/science/skills/chembl_database/SKILL.md) | Query the ChEMBL database for bioactive molecules, drug targets, bioactivity data, approved drugs, and chemical structures. | Google DeepMind (Apache-2.0) |
+| [Clinical Trials Database](skills/deepmind-science/science/skills/clinical_trials_database/SKILL.md) | Query ClinicalTrials.gov via APIv2. | Google DeepMind (Apache-2.0) |
+| [ClinVar Database](skills/deepmind-science/science/skills/clinvar_database/SKILL.md) | Use when needing clinical significance, pathogenicity classifications (e.g., Pathogenic, Benign, VUS), clinical evidence rationales, or finding "hard positive" benchmark controls for human genomic variants. | Google DeepMind (Apache-2.0) |
+| [Safe Credentials Protocol](skills/deepmind-science/science/skills/credentials/SKILL.md) | Instructions for handling API keys and credentials safely, verifying their presence, and prompting the user to add them if missing using a safe protocol. | Google DeepMind (Apache-2.0) |
+| [dbSNP Database Integration](skills/deepmind-science/science/skills/dbsnp_database/SKILL.md) | Use when you want to look up, map, and search for short genetic variants (SNPs, indels) in NCBI's dbSNP database. | Google DeepMind (Apache-2.0) |
+| [EMBL-EBI Ontology Lookup Service (OLS)](skills/deepmind-science/science/skills/embl_ebi_ols/SKILL.md) | Query and search the EMBL-EBI Ontology Lookup Service (OLS) for biomedical ontology terms, definitions, and hierarchies across 250+ ontologies (e.g., GO, DOID, HP). | Google DeepMind (Apache-2.0) |
+| [ENCODE Database Skill](skills/deepmind-science/science/skills/encode_ccres_database/SKILL.md) | Query the ENCODE Registry of cis-Regulatory Elements (cCREs) via the SCREEN GraphQL API, or make custom queries to the ENCODE Portal REST API for experiments and files (ChIP-seq peaks, etc.). | Google DeepMind (Apache-2.0) |
+| [Ensembl Database: ID Mapping and Genomic Features](skills/deepmind-science/science/skills/ensembl_database/SKILL.md) | Query the Ensembl database to resolve gene, transcript, and protein IDs, fetch genomic or protein sequences, retrieve gene structures (exons), and get variant consequence and effect predictions (VEP). | Google DeepMind (Apache-2.0) |
+| [foldseek-structural-search](skills/deepmind-science/science/skills/foldseek_structural_search/SKILL.md) | Performs 3D structural searches of proteins against various databases (PDB, AlphaFold, CATH, MGnify, etc.) using the Foldseek API. | Google DeepMind (Apache-2.0) |
+| [gnomAD Database](skills/deepmind-science/science/skills/gnomad_database/SKILL.md) | Query the Genome Aggregation Database (gnomAD). | Google DeepMind (Apache-2.0) |
+| [GTEx Database Integration](skills/deepmind-science/science/skills/gtex_database/SKILL.md) | Use when you want to retrieve quantitative RNA expression data and variant eQTL information from the GTEx (Genotype-Tissue Expression) Project across 54 non-diseased tissue sites. | Google DeepMind (Apache-2.0) |
+| [Human Protein Atlas (HPA) Database Integration](skills/deepmind-science/science/skills/human_protein_atlas_database/SKILL.md) | Use when you want to retrieve semi-quantitative protein expression and spatial localisation data from the Human Protein Atlas (HPA). | Google DeepMind (Apache-2.0) |
+| [InterPro Database Access](skills/deepmind-science/science/skills/interpro_database/SKILL.md) | Identify domains, families, and sites in proteins; find all proteins in a family or sharing a domain; explore species distribution for a domain; annotate genomes with protein families and GO terms. | Google DeepMind (Apache-2.0) |
+| [JASPAR Skill](skills/deepmind-science/science/skills/jaspar_database/SKILL.md) | Query the JASPAR database for Transcription Factor (TF) binding profiles. | Google DeepMind (Apache-2.0) |
+| [arXiv Search and Retrieval](skills/deepmind-science/science/skills/literature_search_arxiv/SKILL.md) | Search for scientific papers, preprints, and publications on arXiv. | Google DeepMind (Apache-2.0) |
+| [bioRxiv and medRxiv Literature Search](skills/deepmind-science/science/skills/literature_search_biorxiv/SKILL.md) | Browse and filter life sciences, biology, and medical preprints from bioRxiv and medRxiv. | Google DeepMind (Apache-2.0) |
+| [Europe PMC Database](skills/deepmind-science/science/skills/literature_search_europepmc/SKILL.md) | Search Europe PMC for scientific literature and download open-access full texts and PDFs. | Google DeepMind (Apache-2.0) |
+| [OpenAlex Skill](skills/deepmind-science/science/skills/literature_search_openalex/SKILL.md) | Query the OpenAlex scholarly database for research papers, authors, institutions, topics, sources, publishers, funders, geo-locations, and keywords. | Google DeepMind (Apache-2.0) |
+| [NCBI Sequence Fetch](skills/deepmind-science/science/skills/ncbi_sequence_fetch/SKILL.md) | Retrieve protein and nucleotide sequences from NCBI databases using E-utilities. | Google DeepMind (Apache-2.0) |
+| [openFDA Search and Query](skills/deepmind-science/science/skills/openfda_database/SKILL.md) | Query, search, and download data from the openFDA API for drugs, devices, foods, tobacco, cosmetics, animal and veterinary products, substances, and transparency data. | Google DeepMind (Apache-2.0) |
+| [Open Targets Database Skill](skills/deepmind-science/science/skills/opentargets_database/SKILL.md) | Query Open Targets Platform for target-disease associations, drug target discovery, tractability/safety data, genetics/omics evidence, known drugs, for therapeutic target identification. | Google DeepMind (Apache-2.0) |
+| [RCSB Protein Data Bank skill](skills/deepmind-science/science/skills/pdb_database/SKILL.md) | Use when you want to search for or download experimentally-determined 3D structures for biomolecules (proteins, nucleic acids, bound ligands). | Google DeepMind (Apache-2.0) |
+| [Predicting The Past (Aeneas / Ithaca)](skills/deepmind-science/science/skills/predictingthepast/SKILL.md) | Ancient text restoration, attribution, dating, contextualization, and embedding via Aeneas (Latin) / Ithaca (Ancient Greek). | Google DeepMind (Apache-2.0) |
+| [protein-sequence-msa](skills/deepmind-science/science/skills/protein_sequence_msa/SKILL.md) | Performs multiple sequence alignment of proteins with EBI Clustal Omega. | Google DeepMind (Apache-2.0) |
+| [protein-sequence-similarity-search](skills/deepmind-science/science/skills/protein_sequence_similarity_search/SKILL.md) | Searches for homologous protein sequences using MMseqs2 (fast, default) or BLAST (comprehensive, fallback). | Google DeepMind (Apache-2.0) |
+| [PubChem Database](skills/deepmind-science/science/skills/pubchem_database/SKILL.md) | Query PubChem, search by name/CID/SMILES, retrieve properties, similarity/substructure searches, bioactivity, for cheminformatics. | Google DeepMind (Apache-2.0) |
+| [PubMed API](skills/deepmind-science/science/skills/pubmed_database/SKILL.md) | Search PubMed for scientific literature, including published clinical trials. | Google DeepMind (Apache-2.0) |
+| [PyMOL](skills/deepmind-science/science/skills/pymol/SKILL.md) | Visualize, analyze, and render protein and molecular structures using PyMOL. | Google DeepMind (Apache-2.0) |
+| [QuickGO Database Skill](skills/deepmind-science/science/skills/quickgo_database/SKILL.md) | Query the QuickGO and Evidence & Conclusion Ontology (ECO) REST API. | Google DeepMind (Apache-2.0) |
+| [Reactome Analysis & Content Service](skills/deepmind-science/science/skills/reactome_database/SKILL.md) | Query the Reactome database (Analysis and Content Services). | Google DeepMind (Apache-2.0) |
+| [STRING Database Skill](skills/deepmind-science/science/skills/string_database/SKILL.md) | Query the STRING database for protein-protein interactions (PPIs), functional enrichment, and homology. | Google DeepMind (Apache-2.0) |
+| [Conservation Scores & TFBS Lookup (UCSC)](skills/deepmind-science/science/skills/ucsc_conservation_and_tfbs/SKILL.md) | Fetch Evolutionary Conservation scores (phyloP, phastCons) and Transcription Factor Binding Sites (TFBS) from the UCSC Genome Browser. | Google DeepMind (Apache-2.0) |
+| [UniBind Database Skill](skills/deepmind-science/science/skills/unibind_database/SKILL.md) | Queries the UniBind database for experimentally validated transcription factor (TF) binding sites. | Google DeepMind (Apache-2.0) |
+| [UniProt Database Access](skills/deepmind-science/science/skills/uniprot_database/SKILL.md) | Access protein metadata, function, taxonomy, and sequences across UniProtKB, UniParc, and UniRef. | Google DeepMind (Apache-2.0) |
+| [uv (Python Package Manager)](skills/deepmind-science/science/skills/uv/SKILL.md) | Checks whether the uv Python package manager is installed and installs it if missing. | Google DeepMind (Apache-2.0) |
+| [Workflow-to-Skill Distiller](skills/deepmind-science/science/skills/workflow_skill_creator/SKILL.md) | Distills a completed user workflow or interaction into a reusable agent skill. | Google DeepMind (Apache-2.0) |
 | [Markdown and Mermaid Writing](skills/k-dense-scientific/research-methods/skills/markdown-mermaid-writing/SKILL.md) | Writes scientific Markdown documentation and Mermaid diagrams for workflows, relationships, timelines, and schemas. | K-Dense (MIT) |
 | [Research Grant Writing](skills/k-dense-scientific/research-methods/skills/research-grants/SKILL.md) | Supports research proposal preparation and review for NSF, NIH, DOE, DARPA, and Taiwan NSTC, including opportunity-specific requirements, aims, review criteria, budgets, broader impacts, forms, and resubmissions. | K-Dense (MIT) |
 | [Scientific Critical Thinking](skills/k-dense-scientific/research-methods/skills/scientific-critical-thinking/SKILL.md) | Evaluates scientific claims and evidence quality. | K-Dense (MIT) |
@@ -520,10 +560,14 @@ A few names exist in more than one source (competitive-brief, start, lead-triage
 | [Bio-Research Start](skills/knowledge-work-plugins/bio-research/skills/start/SKILL.md) | Set up your bio-research environment and explore available tools. | Anthropic (Apache-2.0) |
 | [Academic workflow](skills/pho/pho-academic-skills/skills/academic-workflow/SKILL.md) | Pick the right academic skill for where a manuscript is (question, literature, analysis, draft, submission, reviews) and hand the output of one step to the next. | Phở (MIT) |
 | [AI-use disclosure](skills/pho/pho-academic-skills/skills/ai-use-disclosure/SKILL.md) | Write the statement that discloses how AI tools were used in a manuscript, placed where the journal asks for it. | Phở (MIT) |
+| [Analysis report](skills/pho/pho-academic-skills/skills/analysis-report/SKILL.md) | Write up a finished data analysis so every number in the text points to the code and output it came from, and package the analysis so a colleague or reviewer can run it again. | Phở (MIT) |
 | [Manuscript integrity check](skills/pho/pho-academic-skills/skills/manuscript-integrity-check/SKILL.md) | Check a manuscript before submission or resubmission. | Phở (MIT) |
 | [Peer review simulation](skills/pho/pho-academic-skills/skills/peer-review-simulation/SKILL.md) | Review a manuscript the way a journal would, before submitting it. | Phở (MIT) |
 | [Response to reviewers](skills/pho/pho-academic-skills/skills/response-to-reviewers/SKILL.md) | Turn reviewer and editor comments into a point-by-point response letter and a revision plan. | Phở (MIT) |
+| [Structured extraction](skills/pho/pho-academic-skills/skills/structured-extraction/SKILL.md) | Read many research texts one at a time and fill the same table for each (data extraction for a review, coding open-ended survey answers, labelling abstracts or reports), with a verbatim quote behind every value. | Phở (MIT) |
+| [Figure set review](skills/pho/pho-publishing/skills/figure-set-review/SKILL.md) | Review all the figures of a manuscript against its text the way a handling editor would - does each claim have a figure, does each figure support a claim, is Figure 1 the right opener, what to move, merge or cut. | Phở (MIT) |
 | [Journal formatting](skills/pho/pho-publishing/skills/journal-formatting/SKILL.md) | Format a manuscript for a specific journal or publisher (Elsevier, IEEE, Springer Nature, ACM, APA 7, ICMJE/Vancouver, PLOS ONE, arXiv, or another). | Phở (MIT) |
+| [Multi-panel figure](skills/pho/pho-publishing/skills/multi-panel-figure/SKILL.md) | Build one multi-panel figure that makes a single claim from the user's data, panel by panel, then critique the rendered figure and fix it before handing it over. | Phở (MIT) |
 | [Publication figures](skills/pho/pho-publishing/skills/publication-figures/SKILL.md) | Make a figure for a paper, thesis, poster or report that meets a journal's size, font, resolution and colour rules. | Phở (MIT) |
 | [Reporting checklists](skills/pho/pho-publishing/skills/reporting-checklists/SKILL.md) | Pick and complete the reporting guideline a study needs (CONSORT, PRISMA, STROBE, STARD, TRIPOD, ARRIVE, CARE, SPIRIT, CHEERS, SRQR or COREQ) and map each item to where the manuscript reports it. | Phở (MIT) |
 | [DeepRead](skills/rezvani-skills/deep-reading/skills/deepread/SKILL.md) | Use when the user asks to deeply read a book, article, PDF, or document set; extract claims and evidence; build a knowledge map; or learn through Feynman explanation and recall. | Alireza Rezvani (MIT) |

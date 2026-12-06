@@ -28,6 +28,10 @@ skill in this set follows.
 | A topic, no clear question | a question worth studying | ask them to state population, exposure or intervention, comparison and outcome; then `literature_review` |
 | A question | what is already known | `literature_review` (Research Tools prompt) |
 | Data | numbers and a methods section | `pho-data-analysis` or `pho-survey-analysis` |
+| Many papers, records or open-ended answers | the same fields read from each, with quotes | `structured-extraction` |
+| A finished analysis | a results section or a bundle someone can rerun | `analysis-report` |
+| Data and one point to make | a main figure with panels | `multi-panel-figure` |
+| A draft with its figures | to know if the figures carry the story | `figure-set-review` |
 | A draft | to know if it is ready to submit | `manuscript-integrity-check`, then `reporting-checklists` |
 | A draft that passed the check | to hear what reviewers will say | `peer-review-simulation` |
 | Real reviewer comments | to answer them | `response-to-reviewers` |
@@ -41,6 +45,10 @@ producing results without data. Say so and offer the step that fits.
 
 Pass these forward, so the next step does not start from zero:
 
+- extraction → analysis: the CSV with its quotes; counts and statistics are
+  computed from it with code.
+- analysis → draft: the outputs and code the report cites, so every number in
+  the text can be traced.
 - literature review → draft: the verified reference list (BibTeX or RIS) and the
   claims each source supports, with its quoted conclusion.
 - integrity check → peer review: the check table, so reviewers do not repeat it

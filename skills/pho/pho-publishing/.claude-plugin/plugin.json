@@ -1,7 +1,7 @@
 {
   "name": "pho-publishing",
-  "description": "Phở Publishing: Get research ready to submit: figures sized for a journal, manuscripts in the venue's format, and the reporting checklist for the study design.",
-  "version": "1.0.0",
+  "description": "Phở Publishing: Get research ready to submit: figures sized for a journal, multi-panel figures built around one claim, a review of the whole figure set, manuscripts in the venue's format, and the reporting checklist for the study design.",
+  "version": "1.1.0",
   "author": {
     "name": "Phở",
     "url": "https://pho.chat"

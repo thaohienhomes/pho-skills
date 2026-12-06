@@ -19,6 +19,7 @@ This repository redistributes agent skills from the sources below, unchanged, un
 | skills/expo-skills | Expo | MIT | https://github.com/expo/skills | [a9e5bd3](https://github.com/expo/skills/tree/a9e5bd3) |
 | skills/cloudflare-skills | Cloudflare | Apache-2.0 | https://github.com/cloudflare/skills | [1f2cd0a](https://github.com/cloudflare/skills/tree/1f2cd0a) |
 | skills/stripe-skills | Stripe | MIT | https://github.com/stripe/ai | [7882018](https://github.com/stripe/ai/tree/7882018) |
+| skills/deepmind-science | Google DeepMind | Apache-2.0 | https://github.com/google-deepmind/science-skills | [370f8f3](https://github.com/google-deepmind/science-skills/tree/370f8f3) |
 | skills/pho | Phở | MIT | https://pho.chat | written by Phở |
 
 Collection, index and README: © Phở, MIT. Skill files: © their publishers.

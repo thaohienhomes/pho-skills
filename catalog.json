@@ -107,6 +107,13 @@
    "publisher": "Stripe"
   },
   {
+   "id": "deepmind-science",
+   "repo": "https://github.com/google-deepmind/science-skills",
+   "commit": "370f8f3",
+   "license": "Apache-2.0",
+   "publisher": "Google DeepMind"
+  },
+  {
    "id": "pho",
    "repo": "https://pho.chat",
    "commit": "local",
@@ -208,6 +215,58 @@
     "cloudflare-skills/cloudflare-developer/sandbox-migrate-to-next",
     "cloudflare-skills/cloudflare-developer/basin",
     "cloudflare-skills/cloudflare-developer/k2"
+   ]
+  },
+  {
+   "id": "deepmind-science/science",
+   "source": "deepmind-science",
+   "publisher": "Google DeepMind",
+   "name": "Science skills (Google DeepMind)",
+   "description": "Query 30+ public science databases and models from the agent: genomics and variants (AlphaGenome, ClinVar, gnomAD, Ensembl, GTEx), proteins and structures (AlphaFold DB, PDB, UniProt, Foldseek), drugs and pathways (ChEMBL, PubChem, Open Targets, openFDA, Reactome), and literature (PubMed, Europe PMC, OpenAlex, arXiv, bioRxiv). One set, because every skill relies on the shared uv and credentials skills.",
+   "version": null,
+   "license": "Apache-2.0",
+   "category": "research",
+   "skills": [
+    "deepmind-science/science/alphafold_database_fetch_and_analyze",
+    "deepmind-science/science/alphagenome_atlas_website_links",
+    "deepmind-science/science/alphagenome_single_variant_analysis",
+    "deepmind-science/science/alphagenome_variant_impact_score",
+    "deepmind-science/science/chembl_database",
+    "deepmind-science/science/clinical_trials_database",
+    "deepmind-science/science/clinvar_database",
+    "deepmind-science/science/credentials",
+    "deepmind-science/science/dbsnp_database",
+    "deepmind-science/science/embl_ebi_ols",
+    "deepmind-science/science/encode_ccres_database",
+    "deepmind-science/science/ensembl_database",
+    "deepmind-science/science/foldseek_structural_search",
+    "deepmind-science/science/gnomad_database",
+    "deepmind-science/science/gtex_database",
+    "deepmind-science/science/human_protein_atlas_database",
+    "deepmind-science/science/interpro_database",
+    "deepmind-science/science/jaspar_database",
+    "deepmind-science/science/literature_search_arxiv",
+    "deepmind-science/science/literature_search_biorxiv",
+    "deepmind-science/science/literature_search_europepmc",
+    "deepmind-science/science/literature_search_openalex",
+    "deepmind-science/science/ncbi_sequence_fetch",
+    "deepmind-science/science/openfda_database",
+    "deepmind-science/science/opentargets_database",
+    "deepmind-science/science/pdb_database",
+    "deepmind-science/science/predictingthepast",
+    "deepmind-science/science/protein_sequence_msa",
+    "deepmind-science/science/protein_sequence_similarity_search",
+    "deepmind-science/science/pubchem_database",
+    "deepmind-science/science/pubmed_database",
+    "deepmind-science/science/pymol",
+    "deepmind-science/science/quickgo_database",
+    "deepmind-science/science/reactome_database",
+    "deepmind-science/science/string_database",
+    "deepmind-science/science/ucsc_conservation_and_tfbs",
+    "deepmind-science/science/unibind_database",
+    "deepmind-science/science/uniprot_database",
+    "deepmind-science/science/uv",
+    "deepmind-science/science/workflow_skill_creator"
    ]
   },
   {
@@ -752,16 +811,18 @@
    "source": "pho",
    "publisher": "Phở",
    "name": "Phở Academic Skills",
-   "description": "Take a manuscript through the checks before and after submission: an integrity check of references and numbers, a simulated peer review, a point-by-point response to reviewers, and an AI-use disclosure.",
-   "version": "1.0.0",
+   "description": "Take research from many papers and a finished analysis to a reviewed manuscript: structured extraction with a quote behind every value, an analysis report with every number traced, an integrity check of references and numbers, a simulated peer review, a point-by-point response to reviewers, and an AI-use disclosure.",
+   "version": "1.1.0",
    "license": "MIT",
    "category": "research",
    "skills": [
     "pho/pho-academic-skills/academic-workflow",
     "pho/pho-academic-skills/ai-use-disclosure",
+    "pho/pho-academic-skills/analysis-report",
     "pho/pho-academic-skills/manuscript-integrity-check",
     "pho/pho-academic-skills/peer-review-simulation",
-    "pho/pho-academic-skills/response-to-reviewers"
+    "pho/pho-academic-skills/response-to-reviewers",
+    "pho/pho-academic-skills/structured-extraction"
    ]
   },
   {
@@ -769,12 +830,14 @@
    "source": "pho",
    "publisher": "Phở",
    "name": "Phở Publishing",
-   "description": "Get research ready to submit: figures sized for a journal, manuscripts in the venue's format, and the reporting checklist for the study design.",
-   "version": "1.0.0",
+   "description": "Get research ready to submit: figures sized for a journal, multi-panel figures built around one claim, a review of the whole figure set, manuscripts in the venue's format, and the reporting checklist for the study design.",
+   "version": "1.1.0",
    "license": "MIT",
    "category": "research",
    "skills": [
+    "pho/pho-publishing/figure-set-review",
     "pho/pho-publishing/journal-formatting",
+    "pho/pho-publishing/multi-panel-figure",
     "pho/pho-publishing/publication-figures",
     "pho/pho-publishing/reporting-checklists"
    ]
@@ -1829,6 +1892,721 @@
    "hasScripts": false,
    "usesConnectors": false,
    "bytes": 14594
+  },
+  {
+   "id": "deepmind-science/science/alphafold_database_fetch_and_analyze",
+   "plugin": "deepmind-science/science",
+   "name": "alphafold-database-fetch-and-analyze",
+   "description": "Retrieve and analyze AlphaFold predicted structures for a protein. Use when the user provides a specific UniProt Accession ID and wants structural confidence metrics (pLDDT), domain boundary analysis, or disorder assessment. Do not use if the user only has a protein name, gene name, or amino acid sequence — ask for a UniProt ID first.",
+   "path": "vendor/deepmind-science/science/skills/alphafold_database_fetch_and_analyze",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/analyze_pae.py",
+    "scripts/analyze_plddt.py",
+    "scripts/fetch_structure.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 30464
+  },
+  {
+   "id": "deepmind-science/science/alphagenome_atlas_website_links",
+   "plugin": "deepmind-science/science",
+   "name": "alphagenome-atlas-website-links",
+   "description": "Constructs deep-links and URLs for the AlphaGenome Atlas website. Supports generating single-variant exploration links (1-based VCF-style coordinates), genomic locus views (1-based closed chr:start-end), candidate summary tables, and AlphaGenome reference vs. alternate predictions. Use when visualizing, exploring, charting, or linking genetic variants and genomic loci on the AlphaGenome Atlas, or when asked to inspect, view, or link predictions for a genomic variant. Don't use for computing raw AlphaGenome variant predictions directly without Atlas URLs (use alphagenome-single-variant-analysis or alphagenome-variant-impact-score).",
+   "path": "vendor/deepmind-science/science/skills/alphagenome_atlas_website_links",
+   "files": [
+    "SKILL.md",
+    "pyproject.toml",
+    "scripts/alphagenome_atlas_links.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 49673
+  },
+  {
+   "id": "deepmind-science/science/alphagenome_single_variant_analysis",
+   "plugin": "deepmind-science/science",
+   "name": "alphagenome-single-variant-analysis",
+   "description": "Analyzes genetic variant effects on gene expression (RNA-seq), chromatin accessibility (DNASE), histone marks (ChIP), and transcription factors using the AlphaGenome API. Use when the user asks about non-coding variant effects, pathogenicity, clinical significance, disease associations, functional effects, gene expression changes, splicing disruption, or regulatory effects in promoters and enhancers. Also use for resolving biological terms to tissue/cell-type ontologies (UBERON/CL) or analyzing variants in chr:pos:ref>alt format.",
+   "path": "vendor/deepmind-science/science/skills/alphagenome_single_variant_analysis",
+   "files": [
+    "SKILL.md",
+    "docs/alphagenome-api.md",
+    "docs/examples/model_limitation_RNU4ATAC/README.md",
+    "docs/examples/model_limitation_RNU4ATAC/ism_skeletal_muscle_RNA_SEQ.png",
+    "docs/examples/model_limitation_RNU4ATAC/plot_skeletal_muscle_RNU4ATAC_detail.png",
+    "docs/examples/model_limitation_RNU4ATAC/plot_skeletal_muscle_RNU4ATAC_effects.png",
+    "docs/examples/model_limitation_RNU4ATAC/plot_skeletal_muscle_RNU4ATAC_wholegene.png",
+    "docs/examples/model_limitation_RNU4ATAC/report.md",
+    "docs/examples/negative_result_GATA4/README.md",
+    "docs/examples/negative_result_GATA4/ism_heart_DNASE.png",
+    "docs/examples/negative_result_GATA4/plot_heart_GATA4_detail.png",
+    "docs/examples/negative_result_GATA4/plot_heart_GATA4_effects.png",
+    "docs/examples/negative_result_GATA4/plot_heart_GATA4_wholegene.png",
+    "docs/examples/negative_result_GATA4/report.md",
+    "docs/examples/negative_result_TGFB3/README.md",
+    "docs/examples/negative_result_TGFB3/ism_heart_ATAC.png",
+    "docs/examples/negative_result_TGFB3/ism_heart_RNA_SEQ.png",
+    "docs/examples/negative_result_TGFB3/plot_heart_TGFB3_detail.png",
+    "docs/examples/negative_result_TGFB3/plot_heart_TGFB3_effects.png",
+    "docs/examples/negative_result_TGFB3/plot_heart_TGFB3_wholegene.png",
+    "docs/examples/negative_result_TGFB3/report.md",
+    "docs/examples/polyadenylation_HBA2/README.md",
+    "docs/examples/polyadenylation_HBA2/ism_K562_RNA_SEQ.png",
+    "docs/examples/polyadenylation_HBA2/plot_K562_HBA2_effects.png",
+    "docs/examples/polyadenylation_HBA2/plot_K562_HBA2_wholegene.png",
+    "docs/examples/polyadenylation_HBA2/report.md",
+    "docs/examples/regulatory/README.md",
+    "docs/examples/regulatory/apoa1_promoter/ism_heart_left_ventricle_RNA_SEQ.png",
+    "docs/examples/regulatory/apoa1_promoter/ism_liver_RNA_SEQ.png",
+    "docs/examples/regulatory/apoa1_promoter/plot_heart_left_ventricle_APOA1_effects.png",
+    "docs/examples/regulatory/apoa1_promoter/plot_liver_APOA1_effects.png",
+    "docs/examples/regulatory/apoa1_promoter/report.md",
+    "docs/examples/splicing/README.md",
+    "docs/examples/splicing/col6a2_exon_extension.png",
+    "docs/examples/splicing/col6a2_report.md",
+    "docs/examples/splicing/dlg1_exon_skipping.png",
+    "docs/examples/splicing/dlg1_report.md",
+    "docs/interpretation-guide.md",
+    "docs/report-templates.md",
+    "pyproject.toml",
+    "references/citation.bib",
+    "scripts/analyze_ism.py",
+    "scripts/generate_ontology_mapping.py",
+    "scripts/interpret_splicing.py",
+    "scripts/lookup_gene_info.py",
+    "scripts/resolve_ontology_terms.py",
+    "scripts/visualize_genome_tracks.py",
+    "scripts/visualize_variant_effects.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 1667282
+  },
+  {
+   "id": "deepmind-science/science/alphagenome_variant_impact_score",
+   "plugin": "deepmind-science/science",
+   "name": "alphagenome-variant-impact-score",
+   "description": "Score, annotate, and analyze the functional impact of genetic variants using AlphaGenome Variant Impact (AVI) scores. Query variants in chr:pos:ref>alt format, annotate VCF/tabular callsets, perform saturation mutagenesis window scans (1-based closed chr:start-end), and extract GENCODE v46 GTF gene/exon/junction coordinates all via the AlphaGenome Atlas API.",
+   "path": "vendor/deepmind-science/science/skills/alphagenome_variant_impact_score",
+   "files": [
+    "SKILL.md",
+    "pyproject.toml",
+    "scripts/alphagenome_atlas_avi.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 89892
+  },
+  {
+   "id": "deepmind-science/science/chembl_database",
+   "plugin": "deepmind-science/science",
+   "name": "chembl-database",
+   "description": "Query the ChEMBL database for bioactive molecules, drug targets, bioactivity data, approved drugs, and chemical structures. Use when the user asks about compounds, targets, IC50/Ki values, drug mechanisms, or structure searches.",
+   "path": "vendor/deepmind-science/science/skills/chembl_database",
+   "files": [
+    "SKILL.md",
+    "references/api_endpoints.md",
+    "references/citation.bib",
+    "scripts/chembl_api.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 36847
+  },
+  {
+   "id": "deepmind-science/science/clinical_trials_database",
+   "plugin": "deepmind-science/science",
+   "name": "clinical-trials-database",
+   "description": "Query ClinicalTrials.gov via APIv2. Use when you want to search for trials by condition, drug, location, status, or phase; retrieve trial details by NCT ID; check eligibility/inclusion criteria; count trials across conditions or time periods; identify a sponsor's trial portfolio; find recruiting trials for patient matching.",
+   "path": "vendor/deepmind-science/science/skills/clinical_trials_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "references/clinical_trials_api.md",
+    "references/studies_schema.md",
+    "scripts/clinical_trials_api.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 36230
+  },
+  {
+   "id": "deepmind-science/science/clinvar_database",
+   "plugin": "deepmind-science/science",
+   "name": "clinvar-database",
+   "description": "Use when needing clinical significance, pathogenicity classifications (e.g., Pathogenic, Benign, VUS), clinical evidence rationales, or finding \"hard positive\" benchmark controls for human genomic variants.",
+   "path": "vendor/deepmind-science/science/skills/clinvar_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/clinvar_api.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 41211
+  },
+  {
+   "id": "deepmind-science/science/credentials",
+   "plugin": "deepmind-science/science",
+   "name": "credentials",
+   "description": "Instructions for handling API keys and credentials safely, verifying their presence, and prompting the user to add them if missing using a safe protocol.",
+   "path": "vendor/deepmind-science/science/skills/credentials",
+   "files": [
+    "SKILL.md"
+   ],
+   "hasScripts": false,
+   "usesConnectors": false,
+   "bytes": 4189
+  },
+  {
+   "id": "deepmind-science/science/dbsnp_database",
+   "plugin": "deepmind-science/science",
+   "name": "dbsnp-database",
+   "description": "Use when you want to look up, map, and search for short genetic variants (SNPs, indels) in NCBI's dbSNP database. Resolves between rsIDs, genomic coordinates in VCF format, and HGVS strings. For an rsID, returns variant type, gene associations, clinical significance, allele frequencies, and genomic coordinates (GRCh38).",
+   "path": "vendor/deepmind-science/science/skills/dbsnp_database",
+   "files": [
+    "SKILL.md",
+    "references/api-notes.md",
+    "references/citation.bib",
+    "scripts/dbsnp_cli.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 37639
+  },
+  {
+   "id": "deepmind-science/science/embl_ebi_ols",
+   "plugin": "deepmind-science/science",
+   "name": "embl-ebi-ols",
+   "description": "Query and search the EMBL-EBI Ontology Lookup Service (OLS) for biomedical ontology terms, definitions, and hierarchies across 250+ ontologies (e.g., GO, DOID, HP). Use when the user asks to search for terms, retrieve details, navigate hierarchies (parents, children, ancestors), look up properties and individuals, get autocomplete suggestions, or access ontology metadata and statistics.",
+   "path": "vendor/deepmind-science/science/skills/embl_ebi_ols",
+   "files": [
+    "SKILL.md",
+    "references/api_reference.md",
+    "references/citation.bib",
+    "scripts/get_individual.py",
+    "scripts/get_ontology.py",
+    "scripts/get_property.py",
+    "scripts/get_stats.py",
+    "scripts/get_term.py",
+    "scripts/ols_utils.py",
+    "scripts/search_ols.py",
+    "scripts/suggest_ols.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 60965
+  },
+  {
+   "id": "deepmind-science/science/encode_ccres_database",
+   "plugin": "deepmind-science/science",
+   "name": "encode-ccres-database",
+   "description": "Query the ENCODE Registry of cis-Regulatory Elements (cCREs) via the SCREEN GraphQL API, or make custom queries to the ENCODE Portal REST API for experiments and files (ChIP-seq peaks, etc.). Use when you want to query regulatory annotations or raw experimental data across human cell types.",
+   "path": "vendor/deepmind-science/science/skills/encode_ccres_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "references/graphql_schema.md",
+    "references/json_output_structure.md",
+    "scripts/encode_portal_api.py",
+    "scripts/screen_api.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 47634
+  },
+  {
+   "id": "deepmind-science/science/ensembl_database",
+   "plugin": "deepmind-science/science",
+   "name": "ensembl-database",
+   "description": "Query the Ensembl database to resolve gene, transcript, and protein IDs, fetch genomic or protein sequences, retrieve gene structures (exons), and get variant consequence and effect predictions (VEP). Use this skill as a primary ID translator, genomic sequence database and variant effect prediction tool.",
+   "path": "vendor/deepmind-science/science/skills/ensembl_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "references/ensembl_rest_api_reference.md",
+    "scripts/ensembl_api.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 47887
+  },
+  {
+   "id": "deepmind-science/science/foldseek_structural_search",
+   "plugin": "deepmind-science/science",
+   "name": "foldseek-structural-search",
+   "description": "Performs 3D structural searches of proteins against various databases (PDB, AlphaFold, CATH, MGnify, etc.) using the Foldseek API. Use ONLY when the user provides a physical 3D coordinate file (.cif, .mmcif, or .pdb) and wants to find structurally similar proteins. Do NOT use if the user only provides a protein sequence, gene name, or UniProt ID.",
+   "path": "vendor/deepmind-science/science/skills/foldseek_structural_search",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/search.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 13831
+  },
+  {
+   "id": "deepmind-science/science/gnomad_database",
+   "plugin": "deepmind-science/science",
+   "name": "gnomad-database",
+   "description": "Query the Genome Aggregation Database (gnomAD). Use when determining the rarity or allele frequency of specific genetic variants, retrieving gene constraint metrics (pLI, LOEUF) to assess loss-of-function intolerance, finding variants in a genomic region or gene, or querying structural variants. Don't use for analyzing individual patient genomes, tracking somatic mutations in cancer (use COSMIC), or requesting raw sequencing reads (use ENA).",
+   "path": "vendor/deepmind-science/science/skills/gnomad_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/get_gene_constraint.py",
+    "scripts/get_variant_frequency.py",
+    "scripts/search_variants.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 20476
+  },
+  {
+   "id": "deepmind-science/science/gtex_database",
+   "plugin": "deepmind-science/science",
+   "name": "gtex-database",
+   "description": "Use when you want to retrieve quantitative RNA expression data and variant eQTL information from the GTEx (Genotype-Tissue Expression) Project across 54 non-diseased tissue sites.",
+   "path": "vendor/deepmind-science/science/skills/gtex_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/gtex_cli.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 20812
+  },
+  {
+   "id": "deepmind-science/science/human_protein_atlas_database",
+   "plugin": "deepmind-science/science",
+   "name": "human-protein-atlas-database",
+   "description": "Use when you want to retrieve semi-quantitative protein expression and spatial localisation data from the Human Protein Atlas (HPA).",
+   "path": "vendor/deepmind-science/science/skills/human_protein_atlas_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "references/search-api.md",
+    "scripts/hpa_cli.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 23455
+  },
+  {
+   "id": "deepmind-science/science/interpro_database",
+   "plugin": "deepmind-science/science",
+   "name": "interpro-database",
+   "description": "Identify domains, families, and sites in proteins; find all proteins in a family or sharing a domain; explore species distribution for a domain; annotate genomes with protein families and GO terms. InterPro combines 14 databases (e.g., Pfam, CDD) into one searchable resource. InterPro-N significantly expands annotation and sequence coverage with deep learning. Includes domain architecture (IDA) search.",
+   "path": "vendor/deepmind-science/science/skills/interpro_database",
+   "files": [
+    "SKILL.md",
+    "references/api_reference.md",
+    "references/citation.bib",
+    "references/example_responses.tsv",
+    "scripts/interpro_client.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 56378
+  },
+  {
+   "id": "deepmind-science/science/jaspar_database",
+   "plugin": "deepmind-science/science",
+   "name": "jaspar-database",
+   "description": "Query the JASPAR database for Transcription Factor (TF) binding profiles. Use when retrieving Position Frequency Matrices (PFMs) or Position Weight Matrices (PWMs) for specific TFs, resolving gene symbols to JASPAR Matrix IDs, or getting TF metadata. Supports multiple output formats (MEME, TRANSFAC, PFM, JASPAR, YAML).",
+   "path": "vendor/deepmind-science/science/skills/jaspar_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/jaspar_api.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 15945
+  },
+  {
+   "id": "deepmind-science/science/literature_search_arxiv",
+   "plugin": "deepmind-science/science",
+   "name": "literature-search-arxiv",
+   "description": "Search for scientific papers, preprints, and publications on arXiv. Extract metadata, abstracts, and download full-text PDFs or HTML versions of papers. Use when the user asks to find research papers, literature, or specific arXiv IDs.",
+   "path": "vendor/deepmind-science/science/skills/literature_search_arxiv",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "references/query_syntax.md",
+    "scripts/download_paper.py",
+    "scripts/download_paper_source.py",
+    "scripts/search_arxiv.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 17475
+  },
+  {
+   "id": "deepmind-science/science/literature_search_biorxiv",
+   "plugin": "deepmind-science/science",
+   "name": "literature-search-biorxiv",
+   "description": "Browse and filter life sciences, biology, and medical preprints from bioRxiv and medRxiv. Supports fetching paper metadata by DOI, and browsing by date range with category and keyword filters. Keyword filtering is local, so date ranges MUST be narrow (1-4 weeks) with a category to prevent timeouts.",
+   "path": "vendor/deepmind-science/science/skills/literature_search_biorxiv",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/search_by_dates.py",
+    "scripts/search_by_doi.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 21496
+  },
+  {
+   "id": "deepmind-science/science/literature_search_europepmc",
+   "plugin": "deepmind-science/science",
+   "name": "literature-search-europepmc",
+   "description": "Search Europe PMC for scientific literature and download open-access full texts and PDFs. Retrieve full-text XML/plain text by PMCID, get citation lists and bibliography.",
+   "path": "vendor/deepmind-science/science/skills/literature_search_europepmc",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/europepmc_api.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 21828
+  },
+  {
+   "id": "deepmind-science/science/literature_search_openalex",
+   "plugin": "deepmind-science/science",
+   "name": "literature-search-openalex",
+   "description": "Query the OpenAlex scholarly database for research papers, authors, institutions, topics, sources, publishers, funders, geo-locations, and keywords. Use when searching academic papers, resolving DOIs, downloading open-access PDFs, finding an author's publications, aggregating bibliometric data (citation counts, h-index, impact factor), exploring the research taxonomies, or performing DOI lookups.",
+   "path": "vendor/deepmind-science/science/skills/literature_search_openalex",
+   "files": [
+    "SKILL.md",
+    "references/authors.md",
+    "references/citation.bib",
+    "references/geo_and_language.md",
+    "references/institutions.md",
+    "references/publishers_funders.md",
+    "references/sources.md",
+    "references/taxonomy.md",
+    "references/topics.md",
+    "references/type_values.md",
+    "references/works.md",
+    "scripts/openalex_cli.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 72707
+  },
+  {
+   "id": "deepmind-science/science/ncbi_sequence_fetch",
+   "plugin": "deepmind-science/science",
+   "name": "ncbi-sequence-fetch",
+   "description": "Retrieve protein and nucleotide sequences from NCBI databases using E-utilities. Supports direct accession lookup, CDS translation, gene+organism search, locus lookup, PubMed-linked sequences, patent protein extraction, and organism+length fallback search. Use when you need to fetch biological sequences by accession, gene name, locus tag, PubMed ID, or patent number.",
+   "path": "vendor/deepmind-science/science/skills/ncbi_sequence_fetch",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/ncbi_fetch.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 46832
+  },
+  {
+   "id": "deepmind-science/science/openfda_database",
+   "plugin": "deepmind-science/science",
+   "name": "openfda-database",
+   "description": "Query, search, and download data from the openFDA API for drugs, devices, foods, tobacco, cosmetics, animal and veterinary products, substances, and transparency data. Use for FDA adverse events, recalls, labeling, approvals, shortages, 510(k) clearances, NDC lookups, and any FDA safety or regulatory data query across all 28 API endpoints.",
+   "path": "vendor/deepmind-science/science/skills/openfda_database",
+   "files": [
+    "SKILL.md",
+    "references/api_endpoints.md",
+    "references/citation.bib",
+    "references/recipes.md",
+    "scripts/openfda_query.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 37178
+  },
+  {
+   "id": "deepmind-science/science/opentargets_database",
+   "plugin": "deepmind-science/science",
+   "name": "opentargets-database",
+   "description": "Query Open Targets Platform for target-disease associations, drug target discovery, tractability/safety data, genetics/omics evidence, known drugs, for therapeutic target identification.",
+   "path": "vendor/deepmind-science/science/skills/opentargets_database",
+   "files": [
+    "SKILL.md",
+    "references/OpenTargets_GraphQL_Guide.md",
+    "references/citation.bib",
+    "scripts/query_opentargets.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 38484
+  },
+  {
+   "id": "deepmind-science/science/pdb_database",
+   "plugin": "deepmind-science/science",
+   "name": "pdb-database",
+   "description": "Use when you want to search for or download experimentally-determined 3D structures for biomolecules (proteins, nucleic acids, bound ligands). Supports searching by sequence similarity, structure similarity, chemical and other attributes. Also use to get metadata about biomolecular structure experiments.",
+   "path": "vendor/deepmind-science/science/skills/pdb_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/download_coordinate_files.py",
+    "scripts/fetch_pdb_metadata.py",
+    "scripts/fetch_schema.py",
+    "scripts/search_pdb.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 28293
+  },
+  {
+   "id": "deepmind-science/science/predictingthepast",
+   "plugin": "deepmind-science/science",
+   "name": "predictingthepast",
+   "description": "Ancient text restoration, attribution, dating, contextualization, and embedding via Aeneas (Latin) / Ithaca (Ancient Greek). Use when asked to \"restore\", \"attribute\", \"date\", \"contextualize\", \"find parallels\", \"where was it written\", \"when was it written\", \"embed\", or \"analyze\" an ancient text, inscription, or epigraphic document, or when the user mentions \"Aeneas\", or \"Ithaca\".",
+   "path": "vendor/deepmind-science/science/skills/predictingthepast",
+   "files": [
+    "SKILL.md",
+    "references/iphi-region-sub-loc.json",
+    "references/iphi-region-sub.txt",
+    "references/led-proper-names.txt",
+    "references/led-region-sub-loc.json",
+    "references/led-region-sub.txt",
+    "references/output_format.md",
+    "scripts/preprocess.py",
+    "scripts/run_inference.py",
+    "scripts/visualize_results.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 430783
+  },
+  {
+   "id": "deepmind-science/science/protein_sequence_msa",
+   "plugin": "deepmind-science/science",
+   "name": "protein-sequence-msa",
+   "description": "Performs multiple sequence alignment of proteins with EBI Clustal Omega. Use when you need to align multiple sequences to assess similarity, domain conservation, or key residue conservation. Supports up to 4000 sequences and a maximum file size of 4 MB. Do not use to search for homologous proteins in a database (use MMseqs2, BLAST), align non-protein sequences (DNA, RNA), perform structural alignment (use Foldseek, PyMOL), or if you only have a single sequence.",
+   "path": "vendor/deepmind-science/science/skills/protein_sequence_msa",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/msa_align.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 15825
+  },
+  {
+   "id": "deepmind-science/science/protein_sequence_similarity_search",
+   "plugin": "deepmind-science/science",
+   "name": "protein-sequence-similarity-search",
+   "description": "Searches for homologous protein sequences using MMseqs2 (fast, default) or BLAST (comprehensive, fallback). Trigger this whenever the user provides a protein sequence or FASTA file and asks to find homologues, sequence matches, or wants to infer protein function based on sequence similarity, but not when the user wants to infer protein function based on structural similarity.",
+   "path": "vendor/deepmind-science/science/skills/protein_sequence_similarity_search",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/mmseqs2_search.py",
+    "scripts/uniprot_blast.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 33026
+  },
+  {
+   "id": "deepmind-science/science/pubchem_database",
+   "plugin": "deepmind-science/science",
+   "name": "pubchem-database",
+   "description": "Query PubChem, search by name/CID/SMILES, retrieve properties, similarity/substructure searches, bioactivity, for cheminformatics. Use when a user asks about a specific chemical, drug, or molecule.",
+   "path": "vendor/deepmind-science/science/skills/pubchem_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "references/endpoints.md",
+    "references/workflows.md",
+    "scripts/pubchem_api.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 23059
+  },
+  {
+   "id": "deepmind-science/science/pubmed_database",
+   "plugin": "deepmind-science/science",
+   "name": "pubmed-database",
+   "description": "Search PubMed for scientific literature, including published clinical trials. Fetch abstracts and full text. Link published research to biological databases (gene, protein, nucleotide, PubChem) to discover associations between papers and specific compounds or genes. Verify medical spelling, match raw citations, and cache result sets for bulk processing. Interfaces NCBI E-utilities and PMC BioC APIs.",
+   "path": "vendor/deepmind-science/science/skills/pubmed_database",
+   "files": [
+    "SKILL.md",
+    "references/advanced-linking.md",
+    "references/advanced-search.md",
+    "references/bulk-workflows.md",
+    "references/citation-matching.md",
+    "references/citation.bib",
+    "references/cross-database-linking.md",
+    "references/fetch-and-resolve.md",
+    "references/search-and-discovery.md",
+    "references/utilities.md",
+    "scripts/pubmed_api.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 65685
+  },
+  {
+   "id": "deepmind-science/science/pymol",
+   "plugin": "deepmind-science/science",
+   "name": "pymol",
+   "description": "Visualize, analyze, and render protein and molecular structures using PyMOL. Use when the user wants to create images of protein structures, perform structural alignments or superposition, measure distances or contacts, highlight binding sites or active site residues, color by B-factor/pLDDT, or analyze protein-ligand interactions. Do not use for docking, molecular dynamics, or sequence-only analysis.",
+   "path": "vendor/deepmind-science/science/skills/pymol",
+   "files": [
+    "SKILL.md",
+    "references/PYMOL_REFERENCE.md",
+    "references/RECIPES.md",
+    "references/citation.bib"
+   ],
+   "hasScripts": false,
+   "usesConnectors": false,
+   "bytes": 23608
+  },
+  {
+   "id": "deepmind-science/science/quickgo_database",
+   "plugin": "deepmind-science/science",
+   "name": "quickgo-database",
+   "description": "Query the QuickGO and Evidence & Conclusion Ontology (ECO) REST API. Use this when you need to map genes to biological processes, molecular functions, or cellular components, find genes associated with a specific pathway/GO term, or explore the Gene Ontology hierarchy. Do not use for querying drug targets (use OpenTargets) or mechanistic signaling pathway diagrams (use KEGG).",
+   "path": "vendor/deepmind-science/science/skills/quickgo_database",
+   "files": [
+    "SKILL.md",
+    "references/annotations.md",
+    "references/citation.bib",
+    "references/eco_terms.md",
+    "references/gene_products.md",
+    "references/go_terms.md",
+    "scripts/quickgo_tool.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 23537
+  },
+  {
+   "id": "deepmind-science/science/reactome_database",
+   "plugin": "deepmind-science/science",
+   "name": "reactome-database",
+   "description": "Query the Reactome database (Analysis and Content Services). Use when the user asks about pathway analysis, gene list enrichment, retrieving results by token, finding unmapped or not-found identifiers, mapping identifiers, reaction participants (inputs, outputs), pathway hierarchy (including top-level pathways), diagram export, cross-reference mapping, or searching the knowledgebase.",
+   "path": "vendor/deepmind-science/science/skills/reactome_database",
+   "files": [
+    "SKILL.md",
+    "references/api_reference.md",
+    "references/citation.bib",
+    "scripts/reactome_analysis.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 48705
+  },
+  {
+   "id": "deepmind-science/science/string_database",
+   "plugin": "deepmind-science/science",
+   "name": "string-database",
+   "description": "Query the STRING database for protein-protein interactions (PPIs), functional enrichment, and homology. Use when the user asks about interactions between specific proteins, interaction evidence, confidence scores, protein interaction partners, or pathway enrichments.",
+   "path": "vendor/deepmind-science/science/skills/string_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "references/enrichment.md",
+    "references/interactions.md",
+    "references/mapping.md",
+    "references/valuesranks.md",
+    "scripts/string_cli.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 21704
+  },
+  {
+   "id": "deepmind-science/science/ucsc_conservation_and_tfbs",
+   "plugin": "deepmind-science/science",
+   "name": "ucsc-conservation-and-tfbs",
+   "description": "Fetch Evolutionary Conservation scores (phyloP, phastCons) and Transcription Factor Binding Sites (TFBS) from the UCSC Genome Browser. Use when analyzing whether genomic variants or regions are evolutionarily conserved, functionally important, or bounded by TF regulators across major projects (ENCODE, JASPAR, ReMap).",
+   "path": "vendor/deepmind-science/science/skills/ucsc_conservation_and_tfbs",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/get_conservation.py",
+    "scripts/get_tfbs.py",
+    "scripts/list_tracks.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 25532
+  },
+  {
+   "id": "deepmind-science/science/unibind_database",
+   "plugin": "deepmind-science/science",
+   "name": "unibind-database",
+   "description": "Queries the UniBind database for experimentally validated transcription factor (TF) binding sites. Use when retrieving direct TF-DNA interaction datasets, downloading binding site coordinates (BED/FASTA) for local analysis, or listing available datasets by species, cell line, or TF name. Don't use to query specific intervals, locations, genes, motif models or expression data.",
+   "path": "vendor/deepmind-science/science/skills/unibind_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "scripts/unibind_api.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 19203
+  },
+  {
+   "id": "deepmind-science/science/uniprot_database",
+   "plugin": "deepmind-science/science",
+   "name": "uniprot-database",
+   "description": "Access protein metadata, function, taxonomy, and sequences across UniProtKB, UniParc, and UniRef. Use when searching for proteins, mapping identifiers, or retrieving functional annotations and publications. Don't use for sequence alignment, protein folding, or sequence similarity search (use specialized skills for those tasks).",
+   "path": "vendor/deepmind-science/science/skills/uniprot_database",
+   "files": [
+    "SKILL.md",
+    "references/citation.bib",
+    "references/id_mapping_databases.md",
+    "references/search_query_fields.md",
+    "references/sparql_examples.md",
+    "scripts/uniprot_tools.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 56846
+  },
+  {
+   "id": "deepmind-science/science/uv",
+   "plugin": "deepmind-science/science",
+   "name": "uv",
+   "description": "Checks whether the uv Python package manager is installed and installs it if missing. Ensures uv is on PATH. Use when another skill requires uv as a prerequisite.",
+   "path": "vendor/deepmind-science/science/skills/uv",
+   "files": [
+    "SKILL.md"
+   ],
+   "hasScripts": false,
+   "usesConnectors": false,
+   "bytes": 1712
+  },
+  {
+   "id": "deepmind-science/science/workflow_skill_creator",
+   "plugin": "deepmind-science/science",
+   "name": "workflow-skill-creator",
+   "description": "Distills a completed user workflow or interaction into a reusable agent skill. Use when the user asks to turn their workflow, interaction, or multi-step process into a skill, or when they say \"make this a skill\", \"create a skill from what we just did\", \"package this workflow\" or similar. Do not use for creating skills from scratch without an existing workflow (use a generic skill-creator for that).",
+   "path": "vendor/deepmind-science/science/skills/workflow_skill_creator",
+   "files": [
+    "SKILL.md",
+    "references/cli_script_template.py"
+   ],
+   "hasScripts": true,
+   "usesConnectors": false,
+   "bytes": 19360
   },
   {
    "id": "expo-skills/expo-apps/eas-app-stores",
@@ -6160,7 +6938,7 @@
    ],
    "hasScripts": false,
    "usesConnectors": false,
-   "bytes": 3223
+   "bytes": 3824
   },
   {
    "id": "pho/pho-academic-skills/ai-use-disclosure",
@@ -6174,6 +6952,19 @@
    "hasScripts": false,
    "usesConnectors": false,
    "bytes": 4525
+  },
+  {
+   "id": "pho/pho-academic-skills/analysis-report",
+   "plugin": "pho/pho-academic-skills",
+   "name": "analysis-report",
+   "description": "Write up a finished data analysis so every number in the text points to the code and output it came from, and package the analysis so a colleague or reviewer can run it again. Use after an analysis is done and the user wants a results section, a report, a methods paragraph, or a reproducible bundle to share or deposit.",
+   "path": "vendor/pho/pho-academic-skills/skills/analysis-report",
+   "files": [
+    "SKILL.md"
+   ],
+   "hasScripts": false,
+   "usesConnectors": false,
+   "bytes": 3401
   },
   {
    "id": "pho/pho-academic-skills/manuscript-integrity-check",
@@ -6215,6 +7006,32 @@
    "bytes": 4021
   },
   {
+   "id": "pho/pho-academic-skills/structured-extraction",
+   "plugin": "pho/pho-academic-skills",
+   "name": "structured-extraction",
+   "description": "Read many research texts one at a time and fill the same table for each (data extraction for a review, coding open-ended survey answers, labelling abstracts or reports), with a verbatim quote behind every value. Use when there are about 20 or more items to read and judge one by one, given as files, a spreadsheet column, or a list of DOIs or PMIDs.",
+   "path": "vendor/pho/pho-academic-skills/skills/structured-extraction",
+   "files": [
+    "SKILL.md"
+   ],
+   "hasScripts": false,
+   "usesConnectors": false,
+   "bytes": 3696
+  },
+  {
+   "id": "pho/pho-publishing/figure-set-review",
+   "plugin": "pho/pho-publishing",
+   "name": "figure-set-review",
+   "description": "Review all the figures of a manuscript against its text the way a handling editor would - does each claim have a figure, does each figure support a claim, is Figure 1 the right opener, what to move, merge or cut. Use when the user has a draft with its figures, asks whether their figures tell the story, or wants to know what a reviewer will say about them.",
+   "path": "vendor/pho/pho-publishing/skills/figure-set-review",
+   "files": [
+    "SKILL.md"
+   ],
+   "hasScripts": false,
+   "usesConnectors": false,
+   "bytes": 3353
+  },
+  {
    "id": "pho/pho-publishing/journal-formatting",
    "plugin": "pho/pho-publishing",
    "name": "journal-formatting",
@@ -6226,6 +7043,19 @@
    "hasScripts": false,
    "usesConnectors": false,
    "bytes": 3410
+  },
+  {
+   "id": "pho/pho-publishing/multi-panel-figure",
+   "plugin": "pho/pho-publishing",
+   "name": "multi-panel-figure",
+   "description": "Build one multi-panel figure that makes a single claim from the user's data, panel by panel, then critique the rendered figure and fix it before handing it over. Use when the user wants a main figure for a paper, thesis or report with panels a, b, c, or brings an existing multi-panel figure to improve. For one standalone chart, use publication-figures.",
+   "path": "vendor/pho/pho-publishing/skills/multi-panel-figure",
+   "files": [
+    "SKILL.md"
+   ],
+   "hasScripts": false,
+   "usesConnectors": false,
+   "bytes": 3458
   },
   {
    "id": "pho/pho-publishing/publication-figures",
