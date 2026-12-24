@@ -1,0 +1,17 @@
+{
+  "name": "pho-bibliometrics",
+  "description": "Phở Bibliometrics: Search Scopus and Web of Science well and turn the results into a bibliometric study: database search strings written for you, your own Scopus API pulled into a table with pybliometrics, and Scopus plus Web of Science exports merged into one file Biblioshiny and VOSviewer read, with cited references kept.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Phở",
+    "url": "https://pho.chat"
+  },
+  "homepage": "https://pho.chat/labs/en/skills",
+  "repository": "https://github.com/thaohienhomes/pho-skills",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "academic",
+    "skills"
+  ]
+}

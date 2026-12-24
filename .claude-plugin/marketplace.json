@@ -16,6 +16,13 @@
       "category": "research"
     },
     {
+      "name": "pho-bibliometrics",
+      "source": "./skills/pho/pho-bibliometrics",
+      "description": "Phở Bibliometrics: Search Scopus and Web of Science well and turn the results into a bibliometric study: database search strings written for you, your own Scopus API pulled into a table with pybliometrics, and Scopus plus Web of Science exports merged into one file Biblioshiny and VOSviewer read, with cited references kept.",
+      "version": "1.0.0",
+      "category": "research"
+    },
+    {
       "name": "pho-publishing",
       "source": "./skills/pho/pho-publishing",
       "description": "Phở Publishing: Get research ready to submit: figures sized for a journal, multi-panel figures built around one claim, a review of the whole figure set, manuscripts in the venue's format, and the reporting checklist for the study design.",
