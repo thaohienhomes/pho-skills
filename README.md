@@ -1,6 +1,6 @@
 # Phở Skills
 
-571 free, openly licensed agent skills (SKILL.md) for research, clinical work, legal, finance, marketing, SEO, sales, data and engineering, collected from 17 publishers and kept unchanged. Browse them with descriptions at [labs.pho.chat/en/skills](https://labs.pho.chat/en/skills).
+574 free, openly licensed agent skills (SKILL.md) for research, clinical work, legal, finance, marketing, SEO, sales, data and engineering, collected from 17 publishers and kept unchanged. Browse them with descriptions at [pho.chat/labs/en/skills](https://pho.chat/labs/en/skills).
 
 ## Install
 
@@ -14,13 +14,15 @@ npx skills add thaohienhomes/pho-skills --skill review-contract
 ```text
 /plugin marketplace add thaohienhomes/pho-skills
 /plugin install pho-academic-skills@pho-skills
+/plugin install pho-bibliometrics@pho-skills
 /plugin install pho-publishing@pho-skills
 ```
 
 - `pho-academic-skills`: Phở Academic Skills: Take research from many papers and a finished analysis to a reviewed manuscript: structured extraction with a quote behind every value, an analysis report with every number traced, an integrity check of references and numbers, a simulated peer review, a point-by-point response to reviewers, and an AI-use disclosure.
+- `pho-bibliometrics`: Phở Bibliometrics: Search Scopus and Web of Science well and turn the results into a bibliometric study: database search strings written for you, your own Scopus API pulled into a table with pybliometrics, and Scopus plus Web of Science exports merged into one file Biblioshiny and VOSviewer read, with cited references kept.
 - `pho-publishing`: Phở Publishing: Get research ready to submit: figures sized for a journal, multi-panel figures built around one claim, a review of the whole figure set, manuscripts in the venue's format, and the reporting checklist for the study design.
 
-Guide to the academic skills (manuscript check, peer review simulation, response to reviewers, AI-use disclosure): [labs.pho.chat/en/academic-skills](https://labs.pho.chat/en/academic-skills).
+Guide to the academic skills (manuscript check, peer review simulation, response to reviewers, AI-use disclosure): [pho.chat/labs/en/academic-skills](https://pho.chat/labs/en/academic-skills).
 
 Or copy a skill folder into `~/.claude/skills/` (Claude Code), `.cursor/skills/`, or your agent's skills directory. Keep its LICENSE file.
 
@@ -489,7 +491,7 @@ A few names exist in more than one source (competitive-brief, start, lead-triage
 | [Task Management](skills/knowledge-work-plugins/productivity/skills/task-management/SKILL.md) | Simple task management using a shared TASKS.md file. | Anthropic (Apache-2.0) |
 | [Update Command](skills/knowledge-work-plugins/productivity/skills/update/SKILL.md) | Sync tasks and refresh memory from your current activity. | Anthropic (Apache-2.0) |
 
-### Research (79)
+### Research (82)
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -565,6 +567,9 @@ A few names exist in more than one source (competitive-brief, start, lead-triage
 | [Peer review simulation](skills/pho/pho-academic-skills/skills/peer-review-simulation/SKILL.md) | Review a manuscript the way a journal would, before submitting it. | Phở (MIT) |
 | [Response to reviewers](skills/pho/pho-academic-skills/skills/response-to-reviewers/SKILL.md) | Turn reviewer and editor comments into a point-by-point response letter and a revision plan. | Phở (MIT) |
 | [Structured extraction](skills/pho/pho-academic-skills/skills/structured-extraction/SKILL.md) | Read many research texts one at a time and fill the same table for each (data extraction for a review, coding open-ended survey answers, labelling abstracts or reports), with a verbatim quote behind every value. | Phở (MIT) |
+| [Merge Scopus and Web of Science exports](skills/pho/pho-bibliometrics/skills/merge-scopus-wos/SKILL.md) | Merge a Scopus export and a Web of Science export of the same search into one deduplicated Web of Science plain-text file that Biblioshiny and VOSviewer both read, with cited references kept so co-cit | Phở (MIT) |
+| [Your own Scopus API into a bibliometric table](skills/pho/pho-bibliometrics/skills/scopus-api-to-bibliometrics/SKILL.md) | Help a researcher pull their own Scopus search results through the Elsevier API with pybliometrics, on their own computer and with their own API key, into a CSV and a first descriptive bibliometric ta | Phở (MIT) |
+| [Scopus, Web of Science and PubMed search strings](skills/pho/pho-bibliometrics/skills/scopus-query-builder/SKILL.md) | Turn a research question into search strings for Scopus, Web of Science and PubMed that each database accepts as pasted, with year, document type and language limits, plus the steps to export the resu | Phở (MIT) |
 | [Figure set review](skills/pho/pho-publishing/skills/figure-set-review/SKILL.md) | Review all the figures of a manuscript against its text the way a handling editor would - does each claim have a figure, does each figure support a claim, is Figure 1 the right opener, what to move, merge or cut. | Phở (MIT) |
 | [Journal formatting](skills/pho/pho-publishing/skills/journal-formatting/SKILL.md) | Format a manuscript for a specific journal or publisher (Elsevier, IEEE, Springer Nature, ACM, APA 7, ICMJE/Vancouver, PLOS ONE, arXiv, or another). | Phở (MIT) |
 | [Multi-panel figure](skills/pho/pho-publishing/skills/multi-panel-figure/SKILL.md) | Build one multi-panel figure that makes a single claim from the user's data, panel by panel, then critique the rendered figure and fix it before handing it over. | Phở (MIT) |

@@ -826,6 +826,21 @@
    ]
   },
   {
+   "id": "pho/pho-bibliometrics",
+   "source": "pho",
+   "publisher": "Phở",
+   "name": "Phở Bibliometrics",
+   "description": "Search Scopus and Web of Science well and turn the results into a bibliometric study: database search strings written for you, your own Scopus API pulled into a table with pybliometrics, and Scopus plus Web of Science exports merged into one file Biblioshiny and VOSviewer read, with cited references kept.",
+   "version": "1.0.0",
+   "license": "MIT",
+   "category": "research",
+   "skills": [
+    "pho/pho-bibliometrics/merge-scopus-wos",
+    "pho/pho-bibliometrics/scopus-api-to-bibliometrics",
+    "pho/pho-bibliometrics/scopus-query-builder"
+   ]
+  },
+  {
    "id": "pho/pho-publishing",
    "source": "pho",
    "publisher": "Phở",
@@ -7017,6 +7032,45 @@
    "hasScripts": false,
    "usesConnectors": false,
    "bytes": 3696
+  },
+  {
+   "id": "pho/pho-bibliometrics/merge-scopus-wos",
+   "plugin": "pho/pho-bibliometrics",
+   "name": "merge-scopus-wos",
+   "description": "Merge a Scopus export and a Web of Science export of the same search into one deduplicated Web of Science plain-text file that Biblioshiny and VOSviewer both read, with cited references kept so co-citation works across both databases, plus a log of every duplicate decision and PRISMA counts. Use when someone has exported from both Scopus and Web of Science and needs one file for a bibliometric analysis.",
+   "path": "vendor/pho/pho-bibliometrics/skills/merge-scopus-wos",
+   "files": [
+    "SKILL.md"
+   ],
+   "hasScripts": false,
+   "usesConnectors": false,
+   "bytes": 4474
+  },
+  {
+   "id": "pho/pho-bibliometrics/scopus-api-to-bibliometrics",
+   "plugin": "pho/pho-bibliometrics",
+   "name": "scopus-api-to-bibliometrics",
+   "description": "Help a researcher pull their own Scopus search results through the Elsevier API with pybliometrics, on their own computer and with their own API key, into a CSV and a first descriptive bibliometric table (papers per year, top sources, authors, countries, keywords, citations). Use when someone has a Scopus API key or institutional Scopus access and wants records in Python or Colab instead of clicking export.",
+   "path": "vendor/pho/pho-bibliometrics/skills/scopus-api-to-bibliometrics",
+   "files": [
+    "SKILL.md"
+   ],
+   "hasScripts": false,
+   "usesConnectors": false,
+   "bytes": 5102
+  },
+  {
+   "id": "pho/pho-bibliometrics/scopus-query-builder",
+   "plugin": "pho/pho-bibliometrics",
+   "name": "scopus-query-builder",
+   "description": "Turn a research question into search strings for Scopus, Web of Science and PubMed that each database accepts as pasted, with year, document type and language limits, plus the steps to export the results for Biblioshiny or VOSviewer. Use when someone asks for a Scopus or Web of Science query, a Boolean search string, or a search for a systematic review or bibliometric study.",
+   "path": "vendor/pho/pho-bibliometrics/skills/scopus-query-builder",
+   "files": [
+    "SKILL.md"
+   ],
+   "hasScripts": false,
+   "usesConnectors": false,
+   "bytes": 4865
   },
   {
    "id": "pho/pho-publishing/figure-set-review",
